@@ -1,12 +1,20 @@
-# Panasonic Lumix DMC-TZ8 - Reverse Engineering & Modding Blueprint
+# Panasonic Lumix DMC-TZ8 / DMC-ZS5 - Reverse Engineering & Modding Blueprint
 
-- **Firmware**: `TZ8__V11.bin` (v1.10, 16057856 bytes)
-- **MD5 (@0x040)**: `5737e21ac3a1d4326488528484e8219d` (verified)
-- **SHA-256 roundtrip**: `ff2b9617c40f4b11ba41a02a59dd6ca632c772c23f6fb3a71d298956865c372e`
-- **SDRAM VMA**: `0x77900000`
-- **Ghidra 12.2 C**: **9 117 functions** (99.98% clean, 377 778 lines, 9.15 MB)
+## 1. Hardware & Encryption Summary
 
-## Partitions (15)
+- **Camera**: Panasonic Lumix DMC-TZ8 / DMC-ZS5
+- **SoC / CPU**: Venus Engine HD II (MN103S / AM33) (`mn10300:LE:32:default`)
+- **RTOS**: uITRON
+- **Firmware**: `TZ8__V11.bin` (v1.10, `16057856` bytes / `0xf50600`)
+- **UPD Mode 2 Integrity**:
+  - MD5 (`@0x040..0x04F`): `5737e21ac3a1d4326488528484e8219d` (100% verified)
+  - Bit-for-bit roundtrip SHA-256: `ff2b9617c40f4b11ba41a02a59dd6ca632c772c23f6fb3a71d298956865c372e`
+- **SDRAM Load Address (VMA)**: `0x77900000`
+- **Ghidra 12.2 C Decompilation**: **9 117 functions** (**99.98% clean**, 377 778 lines, 9.15 MB) in `decompiled/tz8_program_all.c`
+
+---
+
+## 2. Partition Table (15 Partitions)
 
 | # | Name | File Offset | Size | Flash Address |
 | :--- | :--- | :--- | :--- | :--- |
@@ -26,7 +34,9 @@
 | `13` | `ninsho_fc2` | `0xee4600` | `0x1c000` (112 KB) | `0x01238000` |
 | `14` | `frame_pack` | `0xf00600` | `0x50000` (320 KB) | `0x01254000` |
 
-## X-Ray Scan
+---
+
+## 3. Automated Firmware X-Ray (`lumix_fw_tool.mjs scan`)
 
 ```text
 === LUMIX FIRMWARE X-RAY: TZ8 v1.10 ===
